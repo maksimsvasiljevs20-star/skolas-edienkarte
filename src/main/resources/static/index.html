@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f0">
+    <meta name="description" content="Skolas dienas un nedēļas ēdienkarte ar informāciju par alergēniem.">
+    <title>Skolas ēdienkarte</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/menu.js"></script>
+</head>
+<body>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-logo" viewBox="0 0 24 24">
+            <path d="M4 3v5a2 2 0 0 0 4 0V3m-2 0v18m13-17c-4 0-7 2.5-7 6.5 0 3.2 2.5 5 5 4 3-1.2 4.5-5 4-10.5h-2Z"/>
+            <path d="M12 21c0-4 2.1-7.7 5-10"/>
+        </symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>
+        </symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h1m4 0h1"/>
+        </symbol>
+        <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+        <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="icon-day" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-8 5h5"/>
+        </symbol>
+        <symbol id="icon-week" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16m6-16v16M4 12h16"/>
+        </symbol>
+        <symbol id="icon-breakfast" viewBox="0 0 24 24">
+            <path d="M3 12h18a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7Zm5 7h8M12 2v3M5 5l2 2m12-2-2 2M8 12a4 4 0 1 1 8 0"/>
+        </symbol>
+        <symbol id="icon-soup" viewBox="0 0 24 24">
+            <path d="M3 12h18a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7Zm5 7h8M8 8c0-1.5 1-1.5 1-3m3 3c0-1.5 1-1.5 1-3m3 3c0-1.5 1-1.5 1-3"/>
+        </symbol>
+        <symbol id="icon-main" viewBox="0 0 24 24">
+            <path d="M4 4v5a2 2 0 0 0 4 0V4m-2 0v16m13-9h-5V8a4 4 0 0 1 4-4h1v16"/>
+        </symbol>
+        <symbol id="icon-dessert" viewBox="0 0 24 24">
+            <path d="M4 11h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7Zm0 3c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2m-11-3V8m6 3V8m-6-4v1m6-1v1"/>
+        </symbol>
+        <symbol id="icon-drink" viewBox="0 0 24 24">
+            <path d="M5 8h14l-2 12H7L5 8Zm2 5h10m-3-5 2-5h3"/>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+        </symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="/">
+                <span class="brand-mark"><svg class="icon"><use href="#icon-logo"></use></svg></span>
+                <span>Skolas ēdienkarte</span>
+            </a>
+            <nav class="site-nav" aria-label="Galvenā navigācija">
+                <a class="nav-link nav-current" href="#edienkarte" aria-current="page">Ēdienkarte</a>
+                <button class="nav-link allergen-button" type="button">Alergēni</button>
+                <a class="admin-link" href="/admin.html">
+                    <svg class="icon"><use href="#icon-lock"></use></svg><span>Administrācija</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-art" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-date">
+                    <svg class="icon"><use href="#icon-calendar"></use></svg>
+                    <time id="today-date">Šodien</time>
+                </p>
+                <h1 id="page-title">Skolas <span>ēdienkarte</span></h1>
+                <p class="hero-description">Apskati, kas šodien galdā, un ieplāno maltītes visai nedēļai.</p>
+            </div>
+        </section>
+
+        <section class="week-picker" aria-label="Ēdienkartes datuma izvēle">
+            <div class="week-toolbar">
+                <div class="week-switcher">
+                    <button class="icon-button" id="previous-week" type="button" aria-label="Iepriekšējā nedēļa">
+                        <svg class="icon"><use href="#icon-left"></use></svg>
+                    </button>
+                    <p class="week-range" id="week-range"></p>
+                    <button class="icon-button" id="next-week" type="button" aria-label="Nākamā nedēļa">
+                        <svg class="icon"><use href="#icon-right"></use></svg>
+                    </button>
+                </div>
+                <button class="today-button" id="go-today" type="button">
+                    <svg class="icon"><use href="#icon-calendar"></use></svg> Šodien
+                </button>
+            </div>
+            <div class="week-days" id="week-days" aria-label="Nedēļas dienas"></div>
+        </section>
+
+        <section class="menu-section" id="edienkarte" aria-labelledby="menu-title">
+            <div class="menu-heading">
+                <div>
+                    <h2 id="menu-title">Dienas ēdienkarte</h2>
+                    <div class="menu-details">
+                        <p id="menu-date"></p>
+                        <span class="demo-label" id="demo-label" hidden>Demonstrācijas dati</span>
+                    </div>
+                </div>
+                <div class="view-switcher" role="group" aria-label="Ēdienkartes skats">
+                    <button type="button" data-view="day" aria-pressed="true">
+                        <svg class="icon"><use href="#icon-day"></use></svg> Diena
+                    </button>
+                    <button type="button" data-view="week" aria-pressed="false">
+                        <svg class="icon"><use href="#icon-week"></use></svg> Nedēļa
+                    </button>
+                </div>
+            </div>
+            <div class="menu-results" id="menu-results" aria-live="polite" aria-busy="true">
+                <p class="menu-status">Ēdienkarte tiek ielādēta…</p>
+            </div>
+            <noscript><p class="menu-status">Lai apskatītu ēdienkarti, pārlūkā iespējo JavaScript.</p></noscript>
+        </section>
+
+        <template id="dish-template">
+            <article class="dish-card">
+                <div class="dish-image"><img alt="" decoding="async" width="480" height="240"></div>
+                <div class="dish-content">
+                    <p class="dish-category"></p>
+                    <h3 class="dish-name"></h3>
+                    <div class="dish-allergens"></div>
+                </div>
+            </article>
+        </template>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>Skolas ēdienkarte</span>
+            <button type="button" class="footer-link allergen-button">
+                <svg class="icon"><use href="#icon-info"></use></svg> Par alergēniem
+            </button>
+        </div>
+    </footer>
+
+    <dialog class="info-dialog" id="allergen-dialog" aria-labelledby="allergen-title">
+        <form method="dialog">
+            <button type="submit" class="icon-button dialog-close" aria-label="Aizvērt">
+                <svg class="icon"><use href="#icon-close"></use></svg>
+            </button>
+        </form>
+        <h2 id="allergen-title">Alergēni ēdienkartē</h2>
+        <p>Norādītie alergēni redzami zem ēdiena nosaukuma. Ja kartītē informācijas nav, par sastāvdaļām jautā skolas ēdnīcā.</p>
+        <p>Demonstrācijas fotoattēli ir ilustratīvi.</p>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Файлы сборки Maven и локальная среда разработки.
+/target/
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Локальная база SQLite может содержать учётные записи и фотографии.
+/work/
+/output/
+/generated_images/
+.env
+/database/*.db
+/database/*.db-shm
+/database/*.db-wal
+/database/*.db-journal
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

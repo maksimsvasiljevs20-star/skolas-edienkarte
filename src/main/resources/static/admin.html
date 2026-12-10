@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="lv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#214b39">
+    <title>Administrēšana | Skolas ēdienkarte</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/admin.css">
+    <script defer src="/admin.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Uz galveno saturu</a>
+    <header class="site-header">
+        <div class="page-width header-inner">
+            <a class="brand" href="/">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 3v5a2 2 0 0 0 4 0V3m-2 0v18m13-17c-4 0-7 2.5-7 6.5 0 3.2 2.5 5 5 4 3-1.2 4.5-5 4-10.5h-2Z"/>
+                        <path d="M12 21c0-4 2.1-7.7 5-10"/>
+                    </svg>
+                </span>
+                <span>Skolas ēdienkarte</span>
+            </a>
+            <nav aria-label="Galvenā navigācija">
+                <a class="return-link" href="/"><span aria-hidden="true">←</span> Uz ēdienkarti</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-width" id="main">
+        <p id="startup-status" class="startup-status" role="status">Pārbauda sesiju…</p>
+        <section class="login-layout" id="login-view" aria-labelledby="login-title" hidden>
+            <div class="login-visual" aria-hidden="true">
+                <img src="/images/hero.webp" alt="">
+            </div>
+            <div class="login-panel">
+                <div class="section-label">Administrēšana</div>
+                <h1 id="login-title">Pierakstīšanās</h1>
+                <form id="login-form" class="stack-form" method="post" action="/api/admin/login">
+                    <label class="field" for="username">Lietotājvārds
+                        <input id="username" name="username" autocomplete="username" required>
+                    </label>
+                    <label class="field" for="password">Parole
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+                    <p class="notice notice-error" id="login-status" role="status" hidden></p>
+                    <button class="button button-green" id="login-submit" type="submit">Pierakstīties</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title" hidden>
+            <header class="dashboard-header">
+                <div>
+                    <div class="section-label">Administrēšana</div>
+                    <h1 id="dashboard-title" tabindex="-1">Ēdienkartes pārvaldība</h1>
+                </div>
+                <div class="account">
+                    <span class="username" id="active-user"></span>
+                    <button class="button button-outline" id="logout" type="button">Izrakstīties</button>
+                </div>
+                <p class="notice notice-error" id="account-status" role="status" hidden></p>
+                <a class="button button-green editor-link" href="#dish-name">Pievienot ēdienu</a>
+            </header>
+
+            <div class="dashboard-grid">
+                <section class="panel records-panel" aria-labelledby="records-title">
+                    <div class="panel-header">
+                        <h2 id="records-title">Saglabātie ēdieni</h2>
+                        <p id="result-count" class="result-count" aria-live="polite"></p>
+                    </div>
+                    <div class="filter">
+                        <label class="field" for="filter-date">Rādīt pēc datuma
+                            <input id="filter-date" type="date" min="0001-01-01" max="9999-12-31">
+                        </label>
+                        <button class="button button-outline" id="clear-filter" type="button">Visi datumi</button>
+                    </div>
+                    <p class="notice" id="records-feedback" role="status" hidden></p>
+                    <p class="notice" id="records-status" role="status" hidden></p>
+                    <div class="table-wrap" id="table-wrap" role="region" aria-label="Saglabāto ēdienu tabula" tabindex="0" hidden>
+                        <table role="table">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th role="columnheader" scope="col">Ēdiens</th>
+                                    <th role="columnheader" scope="col">Datums</th>
+                                    <th role="columnheader" scope="col">Alergēni</th>
+                                    <th role="columnheader" scope="col">Darbības</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dish-list" role="rowgroup"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="dashboard-side">
+                    <section class="panel editor-panel" aria-labelledby="editor-title">
+                        <h2 id="editor-title">Pievienot ēdienu</h2>
+                        <form id="dish-form" class="stack-form">
+                            <label class="field" for="dish-name">Ēdiena nosaukums
+                                <input id="dish-name" name="dishName" required aria-describedby="dish-name-limit">
+                                <span class="field-help" id="dish-name-limit">Līdz 150 rakstzīmēm.</span>
+                            </label>
+                            <div class="paired-fields">
+                                <label class="field" for="dish-date">Datums
+                                    <input id="dish-date" name="date" type="date" min="0001-01-01" max="9999-12-31" required>
+                                </label>
+                                <label class="field" for="dish-category">Kategorija
+                                    <select id="dish-category" name="category" required>
+                                        <option value="">Izvēlieties</option>
+                                        <option>Brokastis</option>
+                                        <option>Zupa</option>
+                                        <option>Pamatēdiens</option>
+                                        <option>Deserts</option>
+                                        <option>Dzēriens</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label class="field" for="dish-allergens">Alergēni
+                                <input id="dish-allergens" name="allergens" aria-describedby="allergens-help">
+                                <span class="field-help" id="allergens-help">Atdaliet ar komatiem. Līdz 250 rakstzīmēm.</span>
+                            </label>
+                            <p class="notice" id="dish-status" role="status" hidden></p>
+                            <div class="actions">
+                                <button class="button button-green" id="dish-submit" type="submit">Pievienot</button>
+                                <button class="button button-outline" id="cancel-edit" type="button" hidden>Atcelt</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="panel import-panel" aria-labelledby="import-title">
+                        <h2 id="import-title">Importēt CSV</h2>
+                        <form id="import-form" class="stack-form" enctype="multipart/form-data">
+                            <label class="field" for="csv-file">Ēdienkartes fails
+                                <span class="file-picker">
+                                    <span class="file-picker-button" aria-hidden="true">Izvēlēties failu</span>
+                                    <span class="file-name" id="csv-file-name" aria-hidden="true">Fails nav izvēlēts</span>
+                                    <input id="csv-file" name="file" type="file" accept=".csv,text/csv" aria-describedby="csv-help" required>
+                                </span>
+                                <span class="field-help" id="csv-help">UTF-8 fails līdz 512 KiB. Kolonnas <code>date,category,dish_name,allergens</code>.</span>
+                            </label>
+                            <p class="notice" id="import-status" role="status" hidden></p>
+                            <button class="button button-outline" id="import-submit" type="submit">Importēt</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="confirm-dialog" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+            <h2 id="delete-title">Dzēst ēdienu?</h2>
+            <p id="delete-description"></p>
+            <p class="notice notice-error" id="delete-status" role="status" hidden></p>
+            <div class="actions">
+                <button class="button button-outline" id="delete-cancel" type="button" autofocus>Atcelt</button>
+                <button class="button button-danger" id="delete-confirm" type="button">Dzēst</button>
+            </div>
+        </dialog>
+
+        <dialog class="confirm-dialog photo-dialog" id="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-dish">
+            <div class="photo-header">
+                <h2 id="photo-title">Ēdiena fotoattēls</h2>
+                <button class="button button-outline" id="photo-close" type="button" autofocus>Aizvērt</button>
+            </div>
+            <p class="photo-dish" id="photo-dish"></p>
+            <div class="photo-frame">
+                <img id="photo-preview" alt="" hidden>
+                <p id="photo-empty">Šim ēdienam vēl nav fotoattēla.</p>
+            </div>
+            <form id="photo-form" class="stack-form" enctype="multipart/form-data">
+                <label class="field" for="photo-file">Fotoattēla fails
+                    <span class="file-picker">
+                        <span class="file-picker-button" aria-hidden="true">Izvēlēties failu</span>
+                        <span class="file-name" id="photo-file-name" aria-hidden="true">Fails nav izvēlēts</span>
+                        <input id="photo-file" name="file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-describedby="photo-help">
+                    </span>
+                    <span class="field-help" id="photo-help">JPG vai PNG, līdz 5 MiB.</span>
+                </label>
+                <p class="notice" id="photo-status" role="status" hidden></p>
+                <div class="photo-actions">
+                    <button class="button button-green" id="photo-upload" type="submit" disabled>Saglabāt fotoattēlu</button>
+                    <button class="button button-outline photo-remove" id="photo-remove" type="button" hidden>Dzēst fotoattēlu</button>
+                </div>
+            </form>
+            <div class="photo-confirm" id="photo-remove-prompt" hidden>
+                <p>Dzēst saglabāto fotoattēlu?</p>
+                <div class="photo-actions">
+                    <button class="button button-danger" id="photo-remove-confirm" type="button">Dzēst</button>
+                    <button class="button button-outline" id="photo-remove-cancel" type="button">Atcelt</button>
+                </div>
+            </div>
+        </dialog>
+
+        <noscript><p class="notice notice-error">Lai pārvaldītu ēdienkarti, pārlūkā jāieslēdz JavaScript.</p></noscript>
+    </main>
+</body>
+</html>
